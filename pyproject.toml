@@ -1,0 +1,16 @@
+[build-system]
+requires = [
+    "setuptools"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "query_checkmarx_one"
+version = "0.0.1"
+dependencies = [
+    "retry-async",
+    "funcy",
+    "httpx",
+    "httpx[http2]",
+    "ownjoo_utils @ git+https://github.com/ownjoo-org/utils.git",
+]

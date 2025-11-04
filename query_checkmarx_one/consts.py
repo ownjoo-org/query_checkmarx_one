@@ -1,0 +1,4 @@
+PAGE_SIZE: int = 10000
+RETRY_COUNT: int = 3
+RETRY_BACKOFF_FACTOR: float = 2
+WAIT_TIME: int = 10
