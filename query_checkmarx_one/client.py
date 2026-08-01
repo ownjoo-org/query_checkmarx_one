@@ -5,8 +5,8 @@ from logging import INFO, getLogger
 from typing import AsyncGenerator, Optional
 
 from httpx import AsyncClient, HTTPError, HTTPStatusError, Response
-from ownjoo_utils import get_value
-from ownjoo_utils.logging.decorators import timed_async_generator
+from oj_toolkit import dig
+from oj_toolkit.logging.decorators import timed_async_generator
 from query_checkmarx_one.consts import WAIT_TIME
 from query_checkmarx_one.parser import json_out
 from retry_async import retry
@@ -102,15 +102,15 @@ class CheckMarxOneClient:
                         'refresh_token': self._refresh_token,
                     },
                 )
-                if access_token := get_value(src=r, path=['access_token'], exp=str, default=''):
-                    token_type = get_value(src=r, path=['token_type'], exp=str, default='')
+                if access_token := dig(src=r, path=['access_token'], exp=str, default=''):
+                    token_type = dig(src=r, path=['token_type'], exp=str, default='')
                     self.session.headers.update(
                         {
                             'Authorization': f'{token_type} {access_token}',
                         }
                     )
-                    self._refresh_token = get_value(src=r, path=['refresh_token'], exp=str, default='')
-                    expires_in = timedelta(seconds=get_value(src=r, path=['expires_in'], exp=int, default=0) / 2)
+                    self._refresh_token = dig(src=r, path=['refresh_token'], exp=str, default='')
+                    expires_in = timedelta(seconds=dig(src=r, path=['expires_in'], exp=int, default=0) / 2)
                     refresh_after = datetime.now() + expires_in
                 else:
                     raise ValueError('Failed to refresh token')
@@ -133,7 +133,7 @@ class CheckMarxOneClient:
                     url=f'{self.base_url}/api/{endpoint}',
                     params=params,
                 )
-                result_size = len(get_value(src=r, path=[endpoint], exp=list, default=[]))
+                result_size = len(dig(src=r, path=[endpoint], exp=list, default=[]))
                 params['offset'] += result_size
                 yield r
         finally:
@@ -156,7 +156,7 @@ class CheckMarxOneClient:
                     url=f'{self.base_url}/api/{endpoint}',
                     params=params,
                 )
-                result_size = len(get_value(src=r, path=[endpoint], exp=list, default=[]))
+                result_size = len(dig(src=r, path=[endpoint], exp=list, default=[]))
                 params['offset'] += result_size
                 yield r
         finally:
@@ -196,7 +196,7 @@ class CheckMarxOneClient:
                     url=f'{self.base_url}/api/{endpoint_name}',
                     params=params,
                 )
-                result_size = len(get_value(src=r, path=[endpoint_name], exp=list, default=[]))
+                result_size = len(dig(src=r, path=[endpoint_name], exp=list, default=[]))
                 params['offset'] += result_size
                 yield r
         finally:
@@ -216,8 +216,8 @@ class CheckMarxOneClient:
         try:
             async for r in self.list_scans():
                 json_out(file_name=endpoint, data=r)
-                for scan in get_value(src=r, path=[endpoint], exp=list, default=[]):
-                    scan_id = get_value(src=scan, path=['id'], exp=str)
+                for scan in dig(src=r, path=[endpoint], exp=list, default=[]):
+                    scan_id = dig(src=scan, path=['id'], exp=str)
                     await self.scan_summary_ids.put(scan_id)
                     await self.scan_result_ids.put(scan_id)
         finally:
