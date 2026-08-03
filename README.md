@@ -1,3 +1,4 @@
 # query_checkmarx_one
 
 [![License](https://img.shields.io/github/license/ownjoo/query_checkmarx_one)](LICENSE)
+[![Top language](https://img.shields.io/github/languages/top/ownjoo/query_checkmarx_one)](https://github.com/ownjoo/query_checkmarx_one) [![Stars](https://img.shields.io/github/stars/ownjoo/query_checkmarx_one)](https://github.com/ownjoo/query_checkmarx_one/stargazers) [![Forks](https://img.shields.io/github/forks/ownjoo/query_checkmarx_one)](https://github.com/ownjoo/query_checkmarx_one/forks) [![Issues](https://img.shields.io/github/issues/ownjoo/query_checkmarx_one)](https://github.com/ownjoo/query_checkmarx_one/issues) [![Pull requests](https://img.shields.io/github/issues-pr/ownjoo/query_checkmarx_one)](https://github.com/ownjoo/query_checkmarx_one/pulls)
